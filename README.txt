@@ -9,6 +9,7 @@ $ python plot_clustering.py
 
 
 // build grinch from cloned grinch github directory as described in https://roy-lab.github.io/grinch/
+// replace the grinch.C file with the one in this repository (the only difference is line 161 is uncommented).
 // run grinch clustering on a range of neighborhood sizes for each of the 20 seeds.
 // estimated run time: 1 hr
 $ for file in simulation/data/*.txt; do
