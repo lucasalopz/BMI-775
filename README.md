@@ -14,6 +14,7 @@ $ python plot_clustering.py
 // replace the grinch.C file with the one in this repository (the only difference is line 161 is uncommented).
 // run grinch clustering on a range of neighborhood sizes for each of the 20 seeds.
 // estimated run time: 1 hr
+$ mkdir -p simulation/output/grinch
 $ for file in simulation/data/*.txt; do
     for n in 500 1000 2000 4000 8000 12500 20000 30000 50000 75000 100000 125000 150000 200000 250000 350000 499500; do
         ./grinch/grinch -k 10 -n "$n" -l 1 \
