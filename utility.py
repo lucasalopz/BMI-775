@@ -20,23 +20,6 @@ def import_data(file, N):
     return M
 
 import pandas as pd
-
-def create_bed(N, bin_size, chromosome=1,
-               output_file="simulated.bed"):
-
-    bed = pd.DataFrame({
-        "chromosome": chromosome,
-        "start": np.arange(N) * bin_size,
-        "end": (np.arange(N) + 1) * bin_size,
-        "bin_id": np.arange(N)
-    })
-
-    bed.to_csv(
-        output_file,
-        sep="\t",
-        header=False,
-        index=False
-    )
     
 def save_contacts(A, output_file="simulated_contacts.txt"):
     A = A.tocoo()

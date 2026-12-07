@@ -1,8 +1,26 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+import argparse
 
-df = pd.read_csv("simulation/N{N}/output/sim_data_20seeds.txt", sep="\t")
+#### Parsing Args
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    
+    parser.add_argument(
+        "--N",
+        default=1000,
+        help="Number of bins to simulate.",
+        type=int
+    )
+    args = parser.parse_args()
+    N = args.N
+
+
+### Import files
+
+df = pd.read_csv(f"simulation/N{N}/output/sim_data_20seeds.txt", sep="\t")
 df = df.drop_duplicates()
 
 methods = [
@@ -86,3 +104,4 @@ for algorithm, title in algorithms.items():
     )
 
     plt.show()
+

@@ -2,9 +2,26 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.ticker import NullLocator
+import argparse
 
+
+#### Parsing Args
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    
+    parser.add_argument(
+        "--N",
+        default=125,
+        help="Number of bins to simulate.",
+        type=int
+    )
+    args = parser.parse_args()
+    N = args.N
+
+
+    
 # Load data
-df = pd.read_csv("simulation/N{N}/output/grinch_ARI.csv")
+df = pd.read_csv(f"simulation/N{N}/output/grinch_ARI.csv")
 
 # GRINCH columns sorted by epsilon value in bp
 columns = sorted(
@@ -64,5 +81,5 @@ ax.legend(frameon=False)
 ax.grid(alpha=0.2)
 
 fig.tight_layout()
-fig.savefig("simulation/N{N}/output/GRINCH_ARI.png", dpi=300, bbox_inches="tight")
+fig.savefig(f"simulation/N{N}/output/GRINCH_ARI.png", dpi=300, bbox_inches="tight")
 plt.show()

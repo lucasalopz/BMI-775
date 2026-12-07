@@ -4,6 +4,8 @@ from sklearn.metrics import adjusted_rand_score
 from clustering import *
 import argparse
 import time
+from pathlib import Path
+import pandas as pd
 
 def main(args):
     """ Generates random data using seed.  
@@ -22,7 +24,8 @@ def main(args):
             experiment_name = (f"{args.output_file}_pi1_{pi1}_pi2_{pi2}_seed{seed}")
             print(f"{experiment_name} in {time.perf_counter() - start} seconds")
             print(f"seed: {seed}")
-            E_sparse, domain_membership = generate_data(N=args.N, 
+            E_sparse, domain_membership = generate_data(N=args.N,
+                                                        bin_size = args.bin_size,
                                                         seed=seed,
                                                         input_file= experiment_name,
                                                         pi1 = pi1, 
@@ -131,6 +134,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "--N",
         default=1000,
+        help="Number of bins to simulate.",
+        type=int
+    )
+    parser.add_argument(
+        "--bin_size",
+        default=500,
         help="Number of bins to simulate.",
         type=int
     )

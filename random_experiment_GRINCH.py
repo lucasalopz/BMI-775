@@ -21,11 +21,8 @@ def main(args):
     if args.output_file.lower().endswith(".txt"):
         raise ValueError("Input name without extension '.txt'.")
 
-    epsilons = [
-        500, 1000, 2000, 4000, 8000, 12500,
-        20000, 30000, 50000, 75000, 100000,
-        125000, 150000, 200000, 250000, 350000, 499500
-    ]
+    epsilons = [40000, 68399, 116960, 200000, 341998,
+            584804, 1000000, 1709976, 2924018, 5000000]
     
     path = Path(f"simulation/N{args.N}/output/grinch_ARI.csv")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -55,7 +52,7 @@ def main(args):
     
                 # Get cluster membership for each locus
                 log = pd.read_csv(
-                    f"simulation/N{N}/data/{experiment_name}.log",
+                    f"simulation/N{args.N}/data/{experiment_name}.log",
                     sep="\t",
                     index_col="Parameter"
                 )
@@ -71,7 +68,7 @@ def main(args):
     
                     # Get GRINCH predicted membership for each locus
                     GRINCH_CLUST = np.loadtxt(
-                        f"simulation/N{N}/output/grinch/{experiment_name}_n{epsilon}.cluster",
+                        f"simulation/N{args.N}/output/grinch/{experiment_name}_n{epsilon}.cluster",
                         dtype=int,
                         usecols=1
                     )
@@ -94,7 +91,7 @@ if __name__ == "__main__":
 
     parser.add_argument(
         "--N",
-        default=1000,
+        default=125,
         help="Number of bins to simulate.",
         type=int
     )

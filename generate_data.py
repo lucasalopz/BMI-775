@@ -1,4 +1,4 @@
-from utility import create_bed, save_contacts, random_zero, symmetric_matrix
+from utility import save_contacts, random_zero, symmetric_matrix
 import argparse
 import csv
 from pathlib import Path
@@ -10,6 +10,7 @@ import scipy.sparse as sp
 
 def simulate_hic(
     N=1000,
+    bin_size = 500,
     c=np.log(20),
     c1=np.log(20),
     d=-0.4,
@@ -147,12 +148,12 @@ journal.pone.0327100.
 }
 
 
-def generate_data(input_file, N, pi1, pi2, seed, minimum = 5, k = 10):
+def generate_data(N, bin_size, input_file, pi1, pi2, seed, minimum = 5, k = 10):
     # Create output directory if necessary
     Path(f"simulation/N{N}/data").mkdir(parents=True, exist_ok=True)
 
     # Simulate Hi-C matrix
-    sim = simulate_hic(N, seed = seed, k = k, min_domain_size = minimum, pi1 = pi1, pi2 = pi2)
+    sim = simulate_hic(N, bin_size, seed = seed, k = k, min_domain_size = minimum, pi1 = pi1, pi2 = pi2)
 
     E_sparse = sim["E_sparse"]
     boundaries = sim["boundaries"]
@@ -162,8 +163,8 @@ def generate_data(input_file, N, pi1, pi2, seed, minimum = 5, k = 10):
     # Save sparse matrix and bed file
     save_contacts(E_sparse, f"simulation/N{N}/data/{input_file}_N{N}.txt")
 
-    create_bed(N, 500, output_file=f"simulation/N{N}/data/{input_file}_N{N}.bed")
-    
+    create_bed(N, bin_size, output_file=f"simulation/N{N}/data/{input_file}_N{N}.bed")
+
     # Save metadata
     log = pd.DataFrame({
         "Parameter": ["Description", "Matrix shape", "Matrix format",  "N", "Minimum domain size", "Seed", "Domain Membership", "pi1", "pi2", "k", "Boundaries"],
@@ -189,3 +190,21 @@ def generate_data(input_file, N, pi1, pi2, seed, minimum = 5, k = 10):
     ##################################################
     
     return E_sparse, sim["domain_id"]
+
+
+def create_bed(N, bin_size, chromosome=1,
+               output_file="simulated.bed"):
+
+    bed = pd.DataFrame({
+        "chromosome": chromosome,
+        "start": np.arange(N) * bin_size,
+        "end": (np.arange(N) + 1) * bin_size,
+        "bin_id": np.arange(N)
+    })
+
+    bed.to_csv(
+        output_file,
+        sep="\t",
+        header=False,
+        index=False
+    )

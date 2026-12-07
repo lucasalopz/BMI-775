@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.sparse import coo_matrix
 from kernels import * 
-from utility import create_bed, save_contacts, import_data
+from utility import save_contacts, import_data
 import argparse
 from HCMB import krnorm2_sparse
 
