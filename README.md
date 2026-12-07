@@ -27,3 +27,5 @@ $ python random_experiment_GRINCH.py --pi 0.5,0.6 0.8,0.6 --N 1000
 
 $ python plot_grinch_ARI.py
 ```
+# References
+HCMB, GRINCH, simulated data
